@@ -225,6 +225,33 @@ html.lightbox-open { overflow: hidden; }
   line-height: 1.55;
   margin-bottom: 0.9rem;
 }
+/* a long review: the opening shows, the rest opens on "Read the full review" */
+.quote details { margin-bottom: 0.9rem; }
+.quote summary {
+  display: inline-block;        /* only the words are the tap target, not the whole row */
+  cursor: pointer;
+  color: var(--color-accent-soft);
+  font-size: var(--text-sm); font-weight: var(--weight-semibold);
+  border-bottom: 1px solid var(--surface-line);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.quote summary::-webkit-details-marker { display: none; }
+.quote summary::after { content: " +"; }
+.quote details[open] summary::after { content: " –"; }
+.quote summary:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.quote summary:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 2px; }
+.quote details[open] summary { margin-bottom: 0.9rem; }
+.quote details p:last-child { margin-bottom: 0; }
+
+/* small heading over each group of reviews */
+.quotes-label {
+  font-family: var(--font-body);
+  font-size: var(--text-sm); font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide); text-transform: uppercase;
+  color: var(--color-text-dim);
+  margin-bottom: var(--space-md);
+}
+
 .quote .who-name { display: block; color: var(--color-accent); font-weight: var(--weight-semibold); font-size: var(--text-sm); }
 .quote .who-meta { display: block; color: var(--color-text-dim); font-size: var(--text-xs); margin-top: 0.15rem; }
 

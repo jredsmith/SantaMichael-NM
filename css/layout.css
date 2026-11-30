@@ -129,6 +129,16 @@ h1 .glow {
 .cards   { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
 .quotes  { columns: 2 320px; column-gap: 1.1rem; }
 
+/* Reviews that open out ("Read the full review") sit in a plain two-column
+   grid instead: opening one only lengthens its own row, where the masonry
+   above would reshuffle every card. One column on narrow screens. */
+.quotes-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 1.1rem; align-items: start;
+}
+.quotes-grid .quote { margin-bottom: 0; }      /* the grid's gap does the spacing */
+.quotes-grid + .quotes-label { margin-top: var(--space-xl); }
+
 /* Masonry gallery — keeps each photo's natural orientation */
 .gallery { columns: 3 240px; column-gap: 1rem; }
 

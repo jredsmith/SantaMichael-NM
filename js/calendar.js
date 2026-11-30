@@ -33,6 +33,7 @@
     cabq:        { name: "City of Albuquerque",          url: "" },
     swingpickle: { name: "Swing-N-Pickle",               url: IG + "swingnpickle/" },
     ivy:         { name: "The Ivy Tearoom",              url: "https://theivytearoom.com/book/" },
+    gilbertsena: { name: "Gilbert Sena Charter",         url: "" },
   };
 
   /* ---- Appearances ---------------------------------------------------
@@ -74,6 +75,7 @@
     ["2026-12-13", "6:00 – 8:00 PM",      "ivy",         "Santa Visit"],
     ["2026-12-16", "9:00 – 9:30 AM",      "livmimi",     "Storytime"],
     ["2026-12-17", "5:30 – 7:30 PM",      "sawmill",     "Santa Visit"],
+    ["2026-12-18", "11:00 AM – 1:30 PM",  "gilbertsena", "Meet and Greet"],
     ["2026-12-18", "4:30 – 7:30 PM",      "sawmill",     "Santa Visit"],
     ["2026-12-19", "11:00 AM – 5:00 PM",  "sandia",      "Santa Visit"],
     ["2026-12-19", "6:00 – 8:00 PM",      "sawmill",     "Santa Visit"],
