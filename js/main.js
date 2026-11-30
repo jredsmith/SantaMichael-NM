@@ -4,6 +4,7 @@
    - scroll-reveal animations
    - AJAX form submission (Web3Forms)
    - photo gallery: "Show all" button + tap-to-enlarge viewer
+   - reviews: "Read the full review" pop-up for the longer ones
    - decorative snow canvas
    ============================================================= */
 
@@ -205,6 +206,71 @@
         startX = null;
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? at + 1 : at - 1);
       }, { passive: true });
+    }
+  }
+
+  /* ---- Reviews: equal cards, full text in a pop-up ------------------- */
+  // css/components.css holds each review to its first six lines so the cards
+  // match. Here: find the ones that don't fit, offer "Read the full review"
+  // on those, and open the whole review in the <dialog> when it's pressed.
+  const quotes = document.querySelector(".quotes");
+  const reviewBox = document.getElementById("review-box");
+  if (quotes) {
+    const cards = Array.from(quotes.querySelectorAll(".quote"));
+    if (reviewBox && typeof reviewBox.showModal === "function") {
+      const slot = reviewBox.querySelector(".review-box-content");
+
+      const mark = () => {
+        cards.forEach((card) => {
+          const body = card.querySelector(".quote-body");
+          const more = card.querySelector(".quote-more");
+          if (!body || !more) return;
+          const clipped = body.scrollHeight > body.clientHeight + 2;
+          body.classList.toggle("is-clipped", clipped);
+          more.hidden = !clipped;
+        });
+      };
+      // what fits changes with the card's width and once the web fonts arrive
+      mark();
+      window.addEventListener("load", mark);
+      window.addEventListener("resize", mark);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark);
+
+      cards.forEach((card) => {
+        const more = card.querySelector(".quote-more");
+        const name = card.querySelector(".who-name");
+        if (more && name) more.setAttribute("aria-label", "Read the full review from " + name.textContent);
+      });
+
+      quotes.addEventListener("click", (e) => {
+        const more = e.target.closest(".quote-more");
+        if (!more) return;
+        const card = more.closest(".quote");
+        slot.textContent = "";
+        card.querySelectorAll(".stars, .quote-title, .quote-body, .quote-who").forEach((part) => {
+          const copy = part.cloneNode(true);
+          copy.classList.remove("is-clipped");
+          slot.appendChild(copy);
+        });
+        reviewBox.showModal();
+        reviewBox.scrollTop = 0;
+        document.documentElement.classList.add("lightbox-open");
+      });
+
+      reviewBox.querySelector(".review-close").addEventListener("click", () => reviewBox.close());
+      // a tap on the dark surround closes it; Escape does so on its own
+      reviewBox.addEventListener("click", (e) => {
+        if (e.target === reviewBox) reviewBox.close();
+      });
+      reviewBox.addEventListener("close", () => {
+        document.documentElement.classList.remove("lightbox-open");
+      });
+    } else {
+      // no <dialog> in this browser: nothing to open, so show every review whole
+      cards.forEach((card) => {
+        const body = card.querySelector(".quote-body");
+        if (body) body.classList.add("is-open");
+      });
     }
   }
 

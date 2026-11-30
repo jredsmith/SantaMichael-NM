@@ -29,10 +29,10 @@
 
   <!-- Stylesheets — ORDER MATTERS: tokens first.
        Bump the ?v= number whenever CSS changes, to bust browser caches. -->
-  <link rel="stylesheet" href="css/tokens.css?v=11">
-  <link rel="stylesheet" href="css/base.css?v=11">
-  <link rel="stylesheet" href="css/components.css?v=11">
-  <link rel="stylesheet" href="css/layout.css?v=11">
+  <link rel="stylesheet" href="css/tokens.css?v=12">
+  <link rel="stylesheet" href="css/base.css?v=12">
+  <link rel="stylesheet" href="css/components.css?v=12">
+  <link rel="stylesheet" href="css/layout.css?v=12">
 
   <!-- Scripts are running, so sections may start hidden and fade in on scroll.
        While <html> still has "no-js", base.css shows everything straight away. -->
@@ -348,119 +348,162 @@
         <h2>What people say</h2>
       </div>
 
-      <!-- Two groups. The first is for longer reviews from photographers and
-           event hosts: the opening shows, and the rest sits inside <details>
-           ("Read the full review" — no script needed). Each title there is a
-           phrase taken word-for-word from the review. No stars on these: they
-           were sent to Santa Michael directly, not rated on a review site. -->
-      <h3 class="quotes-label reveal">From photographers &amp; event hosts · 2026 season</h3>
-      <div class="quotes-grid reveal">
-        <div class="quote">
+      <!-- Every review is one card of the same size: the text shows its first
+           few lines, and where it runs longer js/main.js reveals the "Read the
+           full review" button, which opens the whole review in the pop-up at
+           the foot of the page. Newest first. Titles on the 2026 reviews are
+           phrases taken word-for-word from the review; those have no stars
+           because they were sent directly, not rated on a review site. -->
+      <div class="quotes reveal">
+        <article class="quote">
           <h3 class="quote-title">“He exceeded every expectation!”</h3>
-          <p>I cannot say enough wonderful things about our experience with Santa! As a photographer, I wanted to create a truly magical experience for our families, and he exceeded every expectation!</p>
-          <details>
-            <summary>Read the full review</summary>
+          <div class="quote-body">
+            <p>I cannot say enough wonderful things about our experience with Santa! As a photographer, I wanted to create a truly magical experience for our families, and he exceeded every expectation!</p>
             <p>He was incredibly witty with the kids and had some amazing jokes that had even the parents laughing! He was prepared for every situation, and what impressed me most was how beautifully he interacted with children who were a little unsure of Santa. He never forced an interaction, respected each child’s comfort level, and was incredibly intuitive about reading the parents and following their lead.</p>
             <p>The thoughtful props he brought were the perfect finishing touch and added so much magic to our sessions. His warmth, humor, patience, and genuine love for what he does truly shine through.</p>
             <p>I am SO grateful we found him and cannot wait to make this a yearly tradition! If you are looking for a Santa who brings the magic of Christmas to life, I cannot recommend him highly enough! 🎅🏻❤️</p>
-          </details>
-          <span class="who-name">Kate Buckles Photography</span>
-          <span class="who-meta">Photo sessions · 2026 season</span>
-        </div>
-        <div class="quote">
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Kate Buckles Photography</span>
+            <span class="who-meta">Photo sessions · 2026 season</span>
+          </div>
+        </article>
+        <article class="quote">
           <h3 class="quote-title">“Santa Michael made a lasting impression.”</h3>
-          <p>Working with Santa Michael of New Mexico was an absolute pleasure! As a Program Coordinator with the City of Albuquerque’s Department of Senior Affairs, I had the opportunity to invite Santa Michael to participate in our inaugural Globitos Balloon Glow &amp; Pop-Up Community Market at North Domingo Baca Multigenerational Center.</p>
-          <details>
-            <summary>Read the full review</summary>
+          <div class="quote-body">
+            <p>Working with Santa Michael of New Mexico was an absolute pleasure! As a Program Coordinator with the City of Albuquerque’s Department of Senior Affairs, I had the opportunity to invite Santa Michael to participate in our inaugural Globitos Balloon Glow &amp; Pop-Up Community Market at North Domingo Baca Multigenerational Center.</p>
             <p>Unfortunately, Mother Nature had other plans for our event, bringing unexpected rain and strong winds. Despite the circumstances, Santa Michael still showed up with a wonderful attitude and took the time to walk through our center, spreading holiday cheer and interacting with the guests who were able to attend.</p>
             <p>What stood out to me most was his professionalism, flexibility, and genuine dedication to the community. He even offered to return if we were able to reschedule the event, which truly demonstrated his generosity and commitment.</p>
             <p>Although our event didn’t go as originally planned, Santa Michael made a lasting impression. I would highly recommend him to anyone looking to bring an authentic, welcoming, and memorable Santa experience to their event. We look forward to working with him again at future community events!</p>
-          </details>
-          <span class="who-name">DeHaven Barnes</span>
-          <span class="who-meta">Program Coordinator, North Domingo Baca Multigenerational Center · City of Albuquerque, Department of Senior Affairs</span>
-        </div>
-        <div class="quote">
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">DeHaven Barnes</span>
+            <span class="who-meta">Program Coordinator, North Domingo Baca Multigenerational Center · City of Albuquerque, Department of Senior Affairs</span>
+          </div>
+        </article>
+        <article class="quote">
           <h3 class="quote-title">“He truly brought the magic of Christmas to life!”</h3>
-          <p>After 25 years as a professional photographer, I can wholeheartedly recommend this wonderful Santa! I worked with him at a local charity event, and he was authentic, professional, and effortlessly fantastic with children of all ages. A joy to photograph and a delight to work with, he truly brought the magic of Christmas to life!</p>
-          <span class="who-name">Lacey Sexson</span>
-          <span class="who-meta">Photographer, charity event · 2026 season</span>
-        </div>
-        <div class="quote">
+          <div class="quote-body">
+            <p>After 25 years as a professional photographer, I can wholeheartedly recommend this wonderful Santa! I worked with him at a local charity event, and he was authentic, professional, and effortlessly fantastic with children of all ages. A joy to photograph and a delight to work with, he truly brought the magic of Christmas to life!</p>
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Lacey Sexson</span>
+            <span class="who-meta">Photographer, charity event · 2026 season</span>
+          </div>
+        </article>
+        <article class="quote">
           <h3 class="quote-title">“The heart behind the beard”</h3>
-          <p>I feel incredibly fortunate to have met Santa Michael and had the opportunity to work alongside him as a photographer. There is something truly special about someone who is so authentically kind, genuine, and professional, and Santa Michael embodies all of those things and then some.</p>
-          <details>
-            <summary>Read the full review</summary>
+          <div class="quote-body">
+            <p>I feel incredibly fortunate to have met Santa Michael and had the opportunity to work alongside him as a photographer. There is something truly special about someone who is so authentically kind, genuine, and professional, and Santa Michael embodies all of those things and then some.</p>
             <p>His heart is enormous, and you can see it in the way he interacts with every child. He doesn’t just show up and play the part of Santa; he makes each child feel seen, special, and genuinely cared for. And somehow, he even manages to bring the biggest, widest smiles out of the most serious of adults!</p>
             <p>Getting to work with him has been such a gift, and I feel blessed to have gotten to know even a little piece of the heart behind the beard. You can tell when someone truly loves what they do, and with Santa Michael, that love shines through in every interaction.</p>
             <p>The world could use a little more of that kind of magic. Thank you, Santa Michael, for sharing yours.</p>
-          </details>
-          <span class="who-name">Kelli Johansen</span>
-          <span class="who-meta">Photographer · 2026 season</span>
-        </div>
-        <div class="quote">
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Kelli Johansen</span>
+            <span class="who-meta">Photographer · 2026 season</span>
+          </div>
+        </article>
+        <article class="quote">
           <h3 class="quote-title">“They just knew you were Santa.”</h3>
-          <p>I’m going through the photos now and am just having the best time reliving that day! The smiles, giggles, hugs and just pure joy in their little faces seeing Santa! Not even for a second did they question you. They just knew you were Santa. Because Santa is in the heart of your own joy and it’s so apparent.</p>
-          <details>
-            <summary>Read the full review</summary>
-            <p>I wouldn’t even know where to begin to express how thankful I am to have had you for these sessions. I’ve always hesitated with Santa sessions despite my clients asking me for them for years. And one little prayer and opening my hands up to the Lord brought you along and I am so thankful for that. And am so excited to plan and prepare for next year already!</p>
+          <div class="quote-body">
+            <p>I’m going through the photos now and am just having the best time reliving that day! The smiles, giggles, hugs and just pure joy in their little faces seeing Santa! Not even for a second did they question you. They just knew you were Santa. Because Santa is in the heart of your own joy and it’s so apparent. I wouldn’t even know where to begin to express how thankful I am to have had you for these sessions. I’ve always hesitated with Santa sessions despite my clients asking me for them for years. And one little prayer and opening my hands up to the Lord brought you along and I am so thankful for that. And am so excited to plan and prepare for next year already!</p>
             <p>I know you have the privilege of being Santa for hundreds of people every year. But it feels very personal that God chose you to be the Santa for my people ❤️</p>
-          </details>
-          <span class="who-name">Taylor Rayne Photography</span>
-          <span class="who-meta">Photo sessions · 2026 season</span>
-        </div>
-      </div>
-
-      <h3 class="quotes-label reveal">From families</h3>
-      <div class="quotes reveal">
-        <div class="quote">
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Taylor Rayne Photography</span>
+            <span class="who-meta">Photo sessions · 2026 season</span>
+          </div>
+        </article>
+        <article class="quote">
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <h3 class="quote-title">A+++ Santa!</h3>
-          <p>Santa Michael attended my mom’s 79th birthday party. This was a family party in our home, and my mother has always been a Santa Claus fan, so this was a very special birthday for her. My five grandkids were also in attendance, and Santa Claus read them a great story and interacted with them so well. What a great family memory for all of us! Thank you, Santa!</p>
-          <span class="who-name">Renee Ochoa</span>
-          <span class="who-meta">Santa &amp; storyteller, home visit · Nov 9, 2025</span>
-        </div>
-        <div class="quote">
+          <div class="quote-body">
+            <p>Santa Michael attended my mom’s 79th birthday party. This was a family party in our home, and my mother has always been a Santa Claus fan, so this was a very special birthday for her. My five grandkids were also in attendance, and Santa Claus read them a great story and interacted with them so well. What a great family memory for all of us! Thank you, Santa!</p>
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Renee Ochoa</span>
+            <span class="who-meta">Santa &amp; storyteller, home visit · Nov 9, 2025</span>
+          </div>
+        </article>
+        <article class="quote">
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <h3 class="quote-title">Best Santa ever!</h3>
-          <p>Santa Michael is absolutely the best. We hired him to secretly go to my family’s Christmas Eve party, since we were not able to make it. Not only did he go the extra mile to make it special for them, he went the extra ten miles. Prior to the event he thought of and worked on ways to make it very unique and personalized and fun. He took the time to put things together and even delivered gifts to the children that we had sent to the house in advance. It was so far above what we could have possibly expected. We couldn’t be more delighted. I have a large family and everyone just loved him and raved about how wonderful it was having him there. Thank you, Santa Michael!</p>
-          <span class="who-name">Anna Marie Among</span>
-          <span class="who-meta">Santa Claus home visit · Dec 24, 2024</span>
-        </div>
-        <div class="quote">
+          <div class="quote-body">
+            <p>Santa Michael is absolutely the best. We hired him to secretly go to my family’s Christmas Eve party, since we were not able to make it. Not only did he go the extra mile to make it special for them, he went the extra ten miles. Prior to the event he thought of and worked on ways to make it very unique and personalized and fun. He took the time to put things together and even delivered gifts to the children that we had sent to the house in advance. It was so far above what we could have possibly expected. We couldn’t be more delighted. I have a large family and everyone just loved him and raved about how wonderful it was having him there. Thank you, Santa Michael!</p>
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Anna Marie Among</span>
+            <span class="who-meta">Santa Claus home visit · Dec 24, 2024</span>
+          </div>
+        </article>
+        <article class="quote">
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <h3 class="quote-title">Wonderful Santa!</h3>
-          <p>Santa did a wonderful job! I cannot recommend him enough!</p>
-          <span class="who-name">Jared Vander Dussen</span>
-          <span class="who-meta">Corporate event · Dec 21, 2024</span>
-        </div>
-        <div class="quote">
+          <div class="quote-body">
+            <p>Santa did a wonderful job! I cannot recommend him enough!</p>
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Jared Vander Dussen</span>
+            <span class="who-meta">Corporate event · Dec 21, 2024</span>
+          </div>
+        </article>
+        <article class="quote">
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <h3 class="quote-title">The Best Santa</h3>
-          <p>Santa Michael came over for a Christmas party. He was very accommodating, since we had presents for the kids and a birthday surprise. He was also very intuitive with kids as well. He mentioned to my youngest, “What if your gift is a Gila monster?” My youngest LOVES Gila monsters. The fact that he brought it up shocked even my husband and I. If you are looking for someone that is gentle, kind, and brings the magic of Christmas, then Santa Michael is the Santa for you! I would 10/10 recommend and would absolutely go to Santa Michael for our future Christmas needs.</p>
-          <span class="who-name">Sidney Hubbard</span>
-          <span class="who-meta">Santa Claus · Dec 20, 2024</span>
-        </div>
-        <div class="quote">
+          <div class="quote-body">
+            <p>Santa Michael came over for a Christmas party. He was very accommodating, since we had presents for the kids and a birthday surprise. He was also very intuitive with kids as well. He mentioned to my youngest, “What if your gift is a Gila monster?” My youngest LOVES Gila monsters. The fact that he brought it up shocked even my husband and I. If you are looking for someone that is gentle, kind, and brings the magic of Christmas, then Santa Michael is the Santa for you! I would 10/10 recommend and would absolutely go to Santa Michael for our future Christmas needs.</p>
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Sidney Hubbard</span>
+            <span class="who-meta">Santa Claus · Dec 20, 2024</span>
+          </div>
+        </article>
+        <article class="quote">
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <h3 class="quote-title">Such a magical experience!</h3>
-          <p>Santa Michael was SO AWESOME and prepared! I gave him a list of each kid with their favorite things/hobbies and a few facts, and he nailed it when talking to each kid. They truly believed! He also read the kids a story! I’ll def be hiring him again! Thank you so much, Santa!</p>
-          <span class="who-name">Jessica A.M. Kalil</span>
-          <span class="who-meta">Santa &amp; storyteller · Dec 14, 2024</span>
-        </div>
-        <div class="quote">
+          <div class="quote-body">
+            <p>Santa Michael was SO AWESOME and prepared! I gave him a list of each kid with their favorite things/hobbies and a few facts, and he nailed it when talking to each kid. They truly believed! He also read the kids a story! I’ll def be hiring him again! Thank you so much, Santa!</p>
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Jessica A.M. Kalil</span>
+            <span class="who-meta">Santa &amp; storyteller · Dec 14, 2024</span>
+          </div>
+        </article>
+        <article class="quote">
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <h3 class="quote-title">Santa Michael</h3>
-          <p>He was outstanding, my grandchildren had an incredible night with him and enjoyed the story that he read to them… highly recommend, and will use him again next year.</p>
-          <span class="who-name">Jim Roberts</span>
-          <span class="who-meta">Santa &amp; storyteller · Dec 22, 2023</span>
-        </div>
-        <div class="quote">
+          <div class="quote-body">
+            <p>He was outstanding, my grandchildren had an incredible night with him and enjoyed the story that he read to them… highly recommend, and will use him again next year.</p>
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Jim Roberts</span>
+            <span class="who-meta">Santa &amp; storyteller · Dec 22, 2023</span>
+          </div>
+        </article>
+        <article class="quote">
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <h3 class="quote-title">Awesome Santa</h3>
-          <p>Santa Michael was great! He was on time and ready to go. Very personable and kind with the children. Would definitely use him again.</p>
-          <span class="who-name">Rose Smith</span>
-          <span class="who-meta">Santa Claus · Dec 15, 2023</span>
-        </div>
+          <div class="quote-body">
+            <p>Santa Michael was great! He was on time and ready to go. Very personable and kind with the children. Would definitely use him again.</p>
+          </div>
+          <button type="button" class="quote-more" hidden>Read the full review</button>
+          <div class="quote-who">
+            <span class="who-name">Rose Smith</span>
+            <span class="who-meta">Santa Claus · Dec 15, 2023</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -719,6 +762,14 @@
 
   <button id="to-top" class="to-top" aria-label="Back to top" title="Back to top">↑</button>
 
+  <!-- FULL REVIEW — a copy of one review card with its whole text. Opened and filled by js/main.js. -->
+  <dialog id="review-box" class="review-box" aria-label="Full review">
+    <div class="quote">
+      <button type="button" class="lightbox-btn review-close" aria-label="Close review"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="review-box-content"></div>
+    </div>
+  </dialog>
+
   <!-- PHOTO VIEWER — one gallery photo, enlarged. Opened and filled by js/main.js. -->
   <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
     <button type="button" class="lightbox-btn lightbox-close" aria-label="Close photo viewer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
@@ -731,7 +782,7 @@
   </dialog>
 
   <!-- If main.js can't load, put "no-js" back so nothing stays hidden. -->
-  <script src="js/main.js?v=9" onerror="document.documentElement.classList.add('no-js')"></script>
-  <script src="js/calendar.js?v=3"></script>
+  <script src="js/main.js?v=10" onerror="document.documentElement.classList.add('no-js')"></script>
+  <script src="js/calendar.js?v=4"></script>
 </body>
 </html>

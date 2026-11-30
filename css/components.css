@@ -195,15 +195,17 @@ html.lightbox-open { overflow: hidden; }
 }
 
 /* -------------------------------------------------------------
-   Testimonial quote
+   Review card — every card is the same size. The text shows its
+   first six lines; where it runs longer, js/main.js fades the last
+   line and reveals "Read the full review", which opens the whole
+   review in the pop-up (.review-box) at the foot of index.html.
    ------------------------------------------------------------- */
 .quote {
+  display: flex; flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--surface-line);
   border-radius: var(--radius-lg);
   padding: 1.6rem;
-  break-inside: avoid;          /* keep each card whole in the masonry */
-  margin-bottom: 1.1rem;
 }
 .quote .stars {
   color: var(--color-accent);
@@ -225,35 +227,54 @@ html.lightbox-open { overflow: hidden; }
   line-height: 1.55;
   margin-bottom: 0.9rem;
 }
-/* a long review: the opening shows, the rest opens on "Read the full review" */
-.quote details { margin-bottom: 0.9rem; }
-.quote summary {
-  display: inline-block;        /* only the words are the tap target, not the whole row */
-  cursor: pointer;
-  color: var(--color-accent-soft);
-  font-size: var(--text-sm); font-weight: var(--weight-semibold);
+.quote-body {
+  font-size: var(--text-base); line-height: 1.55;
+  max-height: calc(1.55em * 6);          /* six lines of text */
+  overflow: hidden;
+}
+.quote-body p:last-child { margin-bottom: 0; }
+/* more text than fits: fade the last line out instead of cutting it */
+.quote-body.is-clipped {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.2em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.2em), transparent);
+}
+/* with scripts off, or no pop-up to open, show each review in full */
+.no-js .quote-body,
+.quote-body.is-open { max-height: none; }
+
+.quote-more {
+  align-self: flex-start;
+  margin-top: var(--space-xs); padding: 0;
+  background: none; border: none;
   border-bottom: 1px solid var(--surface-line);
+  font-family: inherit; font-size: var(--text-sm); font-weight: var(--weight-semibold);
+  color: var(--color-accent-soft); cursor: pointer;
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }
-.quote summary::-webkit-details-marker { display: none; }
-.quote summary::after { content: " +"; }
-.quote details[open] summary::after { content: " –"; }
-.quote summary:hover { color: var(--color-accent); border-color: var(--color-accent); }
-.quote summary:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 2px; }
-.quote details[open] summary { margin-bottom: 0.9rem; }
-.quote details p:last-child { margin-bottom: 0; }
+.quote-more:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.quote-more:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 2px; }
 
-/* small heading over each group of reviews */
-.quotes-label {
-  font-family: var(--font-body);
-  font-size: var(--text-sm); font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wide); text-transform: uppercase;
-  color: var(--color-text-dim);
-  margin-bottom: var(--space-md);
-}
-
+/* who wrote it — pinned to the foot of the card */
+.quote-who { margin-top: auto; padding-top: 0.9rem; }
 .quote .who-name { display: block; color: var(--color-accent); font-weight: var(--weight-semibold); font-size: var(--text-sm); }
 .quote .who-meta { display: block; color: var(--color-text-dim); font-size: var(--text-xs); margin-top: 0.15rem; }
+
+/* Full-review pop-up — a <dialog> holding a copy of one card, unclipped */
+.review-box {
+  position: fixed; inset: 0; margin: auto;        /* centred; the reset removes the default margin */
+  width: min(calc(100% - 2 * var(--gutter)), 640px);
+  height: fit-content; max-height: 85vh;
+  padding: 0; border: none;
+  border-radius: var(--radius-lg);
+  background: transparent; color: var(--color-text);
+  overflow: auto;
+  box-shadow: var(--shadow-panel);
+}
+.review-box[open] { animation: lightbox-in 0.2s var(--ease); }
+.review-box::backdrop { background: rgba(20, 7, 10, 0.82); }   /* the nav's night colour */
+.review-box .quote { display: block; background: var(--color-bg-alt); }
+.review-box .quote-body { max-height: none; }
+.review-close { float: right; margin: 0 0 var(--space-xs) var(--space-sm); }
 
 /* -------------------------------------------------------------
    Forms
